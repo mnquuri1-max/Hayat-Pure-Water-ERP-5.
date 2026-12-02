@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In · HAYAT PURE WATER ERP</title>
+    <link rel="icon" href="/images/logo.jpeg" type="image/jpeg">
+    <meta name="description" content="Secure authentication portal for Hayat Pure Water Company ERP." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/login.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body data-page="login">
+    <main class="login-page">
+      <section class="login-visual">
+        <img
+          src="/src/assets/images/bottling_plant_banner_1795688219246.jpg"
+          alt="Hayat Pure Water automated bottling facility"
+          class="login-visual-img"
+          referrerpolicy="no-referrer"
+        />
+        <div class="login-visual-scrim"></div>
+        <div class="login-visual-content">
+          <h1>Pure Operations. Real-Time Control.</h1>
+          <p>
+            Unified enterprise management for Hayat Pure Water Company across Somalia:
+            automated bottling production, warehouse stock, POS dispatch, customer invoicing,
+            and unified USD financial accounting.
+          </p>
+        </div>
+      </section>
+
+      <section class="login-card-wrap">
+        <div class="login-card">
+          <div class="login-brand">
+            <img
+              src="/src/assets/images/hayat_water_logo_1795688217120.jpg"
+              alt="Hayat Pure Water Company Logo"
+              referrerpolicy="no-referrer"
+            />
+            <div>
+              <div style="font-family:var(--font-display);font-weight:800;font-size:16px;">HAYAT PURE WATER ERP</div>
+              <div style="font-size:12px;color:var(--text-muted);">Manufacturing &amp; Distribution Suite</div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="login-title">Sign in to your workspace</h2>
+            <p class="login-subtitle">Enter your assigned username (or work email) and password.</p>
+          </div>
+
+          <div id="auth-alert" class="auth-alert hidden"></div>
+
+          <form id="login-form" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-group">
+              <label class="form-label" for="login-username">Username or Work Email</label>
+              <input
+                id="login-username"
+                type="text"
+                autocomplete="username"
+                class="form-control"
+                placeholder="e.g. ahmed or name@hayatpurewater.so"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                class="form-control"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <button id="btn-forgot-password" type="button" class="btn btn-ghost btn-sm" style="padding-left:0;">
+                Forgot password?
+              </button>
+              <button id="btn-resend-verify" type="button" class="btn btn-ghost btn-sm hidden">
+                Resend verification
+              </button>
+            </div>
+            <button id="btn-email-signin" type="submit" class="btn btn-primary" style="width:100%;">
+              Sign In
+            </button>
+          </form>
+
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+            Accounts are created by a Super Admin in <strong>Settings &amp; Roles</strong> using Username &amp; Password.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/login.js"></script>
+  </body>
+</html>

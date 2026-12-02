@@ -1,0 +1,48 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isImageFile() {
+      return request.resource.contentType.matches('image/(png|jpeg|jpg|webp)')
+        && request.resource.size <= 5 * 1024 * 1024;
+    }
+
+    function isPdfFile() {
+      return request.resource.contentType == 'application/pdf'
+        && request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    match /company/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImageFile();
+    }
+
+    match /employees/{employeeId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImageFile();
+    }
+
+    match /products/{productId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImageFile();
+    }
+
+    match /invoices/{invoiceId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isPdfFile();
+    }
+
+    match /customers/{customerId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && (isImageFile() || isPdfFile());
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAYAT PURE WATER ERP</title>
+    <meta name="description" content="Complete Enterprise Resource Planning system for Hayat Pure Water Company (Somalia) covering manufacturing, inventory, POS sales, customer invoicing, finance, HR, payroll, suppliers, deliveries, and reporting." />
+    <meta property="og:title" content="HAYAT PURE WATER ERP" />
+    <meta property="og:description" content="Enterprise Resource Planning system for Hayat Pure Water Company." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px;">
+      <img src="/src/assets/images/hayat_water_logo_1795688217120.jpg" alt="Hayat Pure Water" style="width:64px;height:64px;border-radius:10px;border:1px solid var(--border);object-fit:cover;" referrerpolicy="no-referrer" />
+      <h1 style="font-size:20px;font-weight:800;">HAYAT PURE WATER ERP</h1>
+      <p style="color:var(--text-muted);font-size:13px;">Verifying session and connecting to Firebase...</p>
+    </div>
+    <script type="module">
+      import { auth, authReady } from '/js/firebase-config.js';
+      import { onAuthStateChanged } from 'firebase/auth';
+
+      (async () => {
+        try {
+          localStorage.removeItem('hayat_currency');
+        } catch {}
+        await authReady;
+        onAuthStateChanged(auth, (user) => {
+          if (user) {
+            window.location.replace('/login.html');
+          } else {
+            window.location.replace('/login.html');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
